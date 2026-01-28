@@ -83,11 +83,15 @@ def fetch_players_from_api() -> list[dict]:
     return players
 
 
-def save_to_csv(players: list[dict], filename: str = "cfl_players.csv") -> None:
+def save_to_csv(players: list[dict], filename: str = "data/db/cfl_players.csv") -> None:
     """Save player data to CSV file."""
     if not players:
         print("No players to save!")
         return
+    
+    # Ensure data directory exists
+    import os
+    os.makedirs(os.path.dirname(filename), exist_ok=True)
     
     with open(filename, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["name", "team", "jersey_number"])
